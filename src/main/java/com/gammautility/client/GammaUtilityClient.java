@@ -355,7 +355,9 @@ public class GammaUtilityClient implements ClientModInitializer {
 
         @Override
         public void render(DrawContext context, int mouseX, int mouseY, float delta) {
-            renderBackground(context, mouseX, mouseY, delta);
+            // Draw a translucent panel directly. Calling renderBackground here
+            // triggers the blur pass, which can run twice in one frame on 1.21.11.
+            context.fill(0, 0, this.width, this.height, 0xC0101010);
             super.render(context, mouseX, mouseY, delta);
             context.drawCenteredTextWithShadow(textRenderer, title, width / 2, 18, 0xFFFFFF);
             context.drawTextWithShadow(textRenderer, Text.literal("Actions (in order):"), width / 2 - 145, 121, 0xFFFFFF);
